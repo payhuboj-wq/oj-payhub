@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091d">
+  <meta name="description" content="Welcome to OJ PayHub. Discover a convenient home for digital services in Nigeria.">
+  <title>OJ PayHub | Your Digital Services Partner</title>
+
+  <style>
+    :root {
+      --bg: #10091d;
+      --panel: #1b1229;
+      --purple: #a779ff;
+      --silver: #e1dbe9;
+      --muted: #b4a9c5;
+      --border: #39284d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: white;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 19px 7%;
+      background: rgba(16, 9, 29, .96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--purple); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--silver);
+      font-size: 13px;
+    }
+
+    nav a:hover { color: var(--purple); }
+
+    .nav-button {
+      background: var(--purple);
+      color: #170d25;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 105px 7% 95px;
+      background:
+        radial-gradient(ellipse at 50% 0%,
+        #462566 0%, #21132f 40%, var(--bg) 76%);
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid #684b91;
+      background: rgba(167, 121, 255, .08);
+      color: #ddcaff;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 26px auto 22px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    h1 span, .accent { color: var(--purple); }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      color: var(--silver);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 9px;
+      font-weight: bold;
+      transition: transform .2s;
+    }
+
+    .button:hover { transform: translateY(-3px); }
+
+    .primary {
+      color: #170d25;
+      background: var(--purple);
+    }
+
+    .secondary {
+      color: white;
+      border: 1px solid #80639f;
+    }
+
+    .trust-line {
+      margin-top: 30px;
+      color: #d4c9e2;
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 78px 7%;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      line-height: 1.25;
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 19px;
+    }
+
+    .feature {
+      padding: 27px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .feature-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 49px;
+      height: 49px;
+      margin-bottom: 17px;
+      border-radius: 13px;
+      background: #302044;
+      color: #d9c2ff;
+      font-size: 23px;
+    }
+
+    .feature h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      padding: 25px;
+      border-left: 2px solid var(--purple);
+      background: #191023;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .number {
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .step h3 {
+      margin: 8px 0;
+      font-size: 18px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about {
+      background: #170e24;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--silver);
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .cta-panel {
+      max-width: 1000px;
+      margin: auto;
+      padding: 48px 25px;
+      text-align: center;
+      border: 1px solid #52376f;
+      border-radius: 20px;
+      background: radial-gradient(ellipse at top, #38204e, #1b1229);
+    }
+
+    .cta-panel h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 13px;
+    }
+
+    .cta-panel p {
+      max-width: 600px;
+      margin: auto;
+      color: var(--silver);
+    }
+
+    .faq {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .faq-item {
+      padding: 21px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .faq-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 40px 7% 25px;
+      background: #0b0612;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-bottom: 28px;
+    }
+
+    .footer-brand {
+      max-width: 380px;
+    }
+
+    .footer-brand p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--silver);
+      font-size: 13px;
+    }
+
+    .copyright {
+      border-top: 1px solid #30213f;
+      padding-top: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 16px 5%;
+        flex-wrap: wrap;
+      }
+
+      .logo { font-size: 22px; }
+
+      nav {
+        gap: 13px;
+      }
+
+      nav a { font-size: 12px; }
+
+      .nav-button { padding: 8px 11px; }
+
+      .hero { padding: 75px 6%; }
+
+      .section { padding: 58px 6%; }
+
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 390px) {
+      nav { gap: 9px; }
+      nav a { font-size: 11px; }
+      .logo { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">OJ <span>PayHub</span></a>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#why-us">Why Us</a>
+      <a href="login.html">Log In</a>
+      <a class="nav-button" href="signup.html">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">WELCOME TO OJ PAYHUB</div>
+
+      <h1>
+        Your Digital Services,<br>
+        <span>All in One Place.</span>
+      </h1>
+
+      <p>
+        Discover a simpler way to access digital services.
+        OJ PayHub is being built with convenience, accessibility
+        and a customer-focused experience in mind, bringing
+        essential digital services together on one platform.
+      </p>
+
+      <div class="actions">
+        <a class="button primary" href="signup.html">
+          Create Your Account →
+        </a>
+        <a class="button secondary" href="login.html">
+          Welcome Back? Log In
+        </a>
+      </div>
+
+      <div class="trust-line">
+        A convenient digital services platform designed for Nigeria.
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="section-heading">
+        <h2>Why Choose <span class="accent">OJ PayHub?</span></h2>
+        <p>
+          Our goal is to make digital services easier to discover
+          and simpler to access, with a consistent experience
+          across your devices.
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">✦</div>
+          <h3>Simple Experience</h3>
+          <p>
+            A clean, easy-to-navigate platform designed to help
+            customers find what they need without unnecessary
+            complications.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">⌁</div>
+          <h3>Convenient Access</h3>
+          <p>
+            Access the website from your phone, tablet or computer
+            wherever an internet connection is available.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">◇</div>
+          <h3>Customer Focused</h3>
+          <p>
+            We aim to build a platform that puts clear information,
+            straightforward navigation and customer support first.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">◎</div>
+          <h3>One Digital Destination</h3>
+          <p>
+            Our vision is to bring multiple digital service
+            categories together in one convenient destination.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">▣</div>
+          <h3>Mobile Friendly</h3>
+          <p>
+            The responsive design adapts to different screen sizes
+            to make browsing more comfortable on mobile devices.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">✧</div>
+          <h3>Built to Grow</h3>
+          <p>
+            OJ PayHub is being developed in stages, with room
+            to add supported services and account features over time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-content">
+        <h2>Welcome to a Better Digital Experience</h2>
+
+        <p>
+          OJ PayHub is a Nigerian digital services platform in
+          development. Our vision is to make accessing supported
+          digital services straightforward, convenient and clear.
+        </p>
+
+        <p>
+          We believe a useful platform should be easy to navigate,
+          explain its services clearly and help customers understand
+          what to expect before making a transaction.
+        </p>
+
+        <p>
+          As we build, we aim to introduce supported services,
+          transparent pricing, helpful customer support and
+          appropriate payment options.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Getting Started Is Simple</h2>
+        <p>
+          The planned customer journey is designed to be
+          straightforward from the beginning.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="number">STEP 01</div>
+          <h3>Create an Account</h3>
+          <p>
+            Register when account creation is available and provide
+            the information requested by the platform.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="number">STEP 02</div>
+          <h3>Explore the Platform</h3>
+          <p>
+            View your account area and explore the services
+            that are available and supported.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="number">STEP 03</div>
+          <h3>Follow the Instructions</h3>
+          <p>
+            When transactions become available, review the
+            details and payment instructions before proceeding.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-panel">
+        <h2>Your Digital Journey Starts Here</h2>
+        <p>
+          Get ready to explore OJ PayHub as we continue building
+          a convenient home for digital services.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="signup.html">
+            Sign Up Today →
+          </a>
+          <a class="button secondary" href="login.html">
+            Log In
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Frequently Asked Questions</h2>
+        <p>Some helpful information about OJ PayHub.</p>
+      </div>
+
+      <div class="faq">
+        <article class="faq-item">
+          <h3>What is OJ PayHub?</h3>
+          <p>
+            OJ PayHub is a digital services platform in development,
+            with a focus on convenient access to supported services
+            for customers in Nigeria.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>How do I get started?</h3>
+          <p>
+            Use the Sign Up option when registration is available.
+            Existing registered users can use Log In.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Can I make payments right now?</h3>
+          <p>
+            Online transactions are not enabled in this starter
+            website. Payment features must be properly connected
+            and tested before they can be used.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>How can I get help?</h3>
+          <p>
+            Customer support contact details will be published
+            here when the official support channel is ready.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>Is OJ PayHub available on mobile?</h3>
+          <p>
+            The website layout is designed to adapt to mobile
+            phones, tablets and desktop screens.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html">OJ <span>PayHub</span></a>
+        <p>
+          Your Digital Services, All in One Place.
+          A Nigerian digital services platform in development.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About Us</a>
+        <a href="#why-us">Why Choose Us</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="login.html">Log In</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> OJ PayHub. All rights reserved.
+      <br>
+      Service availability and transactions depend on the
+      platform's completed integrations.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
